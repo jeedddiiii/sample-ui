@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลอ้างอิง | ศูนย์กลางจัดการราคาชิ้นส่วนอะไหล่</title>
+    <link rel="stylesheet" href="css/design-tokens.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <style>
+        .data-tabs {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+        }
+
+        .data-tab {
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            background: var(--gray-100);
+            color: var(--gray-600);
+            border: none;
+            cursor: pointer;
+        }
+
+        .data-tab.is-active {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg></div>
+                    <div class="sidebar-logo-text">Parts Pricing<span>ศูนย์กลางจัดการราคา</span></div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">หลัก</div>
+                    <a href="dashboard.html" class="nav-item"><svg class="nav-item-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                        </svg><span class="nav-item-text">แดชบอร์ด</span></a>
+                    <a href="jobs.html" class="nav-item"><svg class="nav-item-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg><span class="nav-item-text">รายการงาน</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">ผู้ดูแลระบบ</div>
+                    <a href="master-data.html" class="nav-item is-active"><svg class="nav-item-icon" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg><span class="nav-item-text">ข้อมูลอ้างอิง</span></a>
+                    <a href="users.html" class="nav-item"><svg class="nav-item-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg><span class="nav-item-text">ผู้ใช้งาน</span></a>
+                    <a href="audit-log.html" class="nav-item"><svg class="nav-item-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg><span class="nav-item-text">ประวัติการทำงาน</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">AD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">Admin User</div>
+                        <div class="sidebar-user-role">ผู้ดูแลระบบ</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <nav class="breadcrumb">
+                        <div class="breadcrumb-item"><a href="dashboard.html">หน้าแรก</a></div>
+                        <span class="breadcrumb-separator">/</span>
+                        <div class="breadcrumb-item is-current">ข้อมูลอ้างอิง</div>
+                    </nav>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="form-input" placeholder="ค้นหารหัส/ชื่อสินค้า...">
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <div class="page-header-row">
+                        <div>
+                            <h1 class="page-title">ข้อมูลอ้างอิง</h1>
+                            <p class="page-description text-muted">จัดการข้อมูลหลักของระบบ</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary"><svg width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="17 8 12 3 7 8" />
+                                    <line x1="12" y1="3" x2="12" y2="15" />
+                                </svg> นำเข้าจากไฟล์</button>
+                            <button class="btn btn-primary" id="add-item-btn"><svg width="16" height="16"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg> เพิ่มข้อมูลใหม่</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Type Tabs -->
+                <div class="data-tabs">
+                    <button class="data-tab is-active">รายการสินค้า</button>
+                    <button class="data-tab">หน่วยนับ</button>
+                    <button class="data-tab">หมวดหมู่</button>
+                    <button class="data-tab">Supplier</button>
+                </div>
+
+                <!-- Data Table -->
+                <div class="card">
+                    <div class="table-container" style="border: none;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>รหัสสินค้า</th>
+                                    <th>ชื่อสินค้า</th>
+                                    <th>ประเภท</th>
+                                    <th>หน่วย</th>
+                                    <th>สถานะ</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>PART-001</strong></td>
+                                    <td>กรองน้ำมันเครื่อง Toyota</td>
+                                    <td>อะไหล่เครื่องยนต์</td>
+                                    <td>ชิ้น</td>
+                                    <td><label class="toggle"><input type="checkbox" checked><span
+                                                class="toggle-slider"></span></label></td>
+                                    <td class="table-actions"><button class="btn btn-ghost btn-sm">แก้ไข</button><button
+                                            class="btn btn-ghost btn-sm text-error">ลบ</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>PART-002</strong></td>
+                                    <td>ผ้าเบรคหน้า Honda</td>
+                                    <td>ระบบเบรค</td>
+                                    <td>ชุด</td>
+                                    <td><label class="toggle"><input type="checkbox" checked><span
+                                                class="toggle-slider"></span></label></td>
+                                    <td class="table-actions"><button class="btn btn-ghost btn-sm">แก้ไข</button><button
+                                            class="btn btn-ghost btn-sm text-error">ลบ</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>PART-003</strong></td>
+                                    <td>หัวเทียน NGK</td>
+                                    <td>ระบบจุดระเบิด</td>
+                                    <td>ชิ้น</td>
+                                    <td><label class="toggle"><input type="checkbox" checked><span
+                                                class="toggle-slider"></span></label></td>
+                                    <td class="table-actions"><button class="btn btn-ghost btn-sm">แก้ไข</button><button
+                                            class="btn btn-ghost btn-sm text-error">ลบ</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>PART-004</strong></td>
+                                    <td>สายพานไทม์มิ่ง Mitsubishi</td>
+                                    <td>อะไหล่เครื่องยนต์</td>
+                                    <td>เส้น</td>
+                                    <td><label class="toggle"><input type="checkbox"><span
+                                                class="toggle-slider"></span></label></td>
+                                    <td class="table-actions"><button class="btn btn-ghost btn-sm">แก้ไข</button><button
+                                            class="btn btn-ghost btn-sm text-error">ลบ</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>PART-005</strong></td>
+                                    <td>น้ำมันเครื่อง Castrol 5W-40</td>
+                                    <td>น้ำมันหล่อลื่น</td>
+                                    <td>ลิตร</td>
+                                    <td><label class="toggle"><input type="checkbox" checked><span
+                                                class="toggle-slider"></span></label></td>
+                                    <td class="table-actions"><button class="btn btn-ghost btn-sm">แก้ไข</button><button
+                                            class="btn btn-ghost btn-sm text-error">ลบ</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <div class="pagination-info">แสดง 1-5 จาก 248 รายการ</div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" disabled>←</button>
+                            <button class="pagination-btn is-active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <button class="pagination-btn">...</button>
+                            <button class="pagination-btn">50</button>
+                            <button class="pagination-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-backdrop" id="item-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">เพิ่มข้อมูลสินค้าใหม่</h3>
+                <button class="modal-close"
+                    onclick="document.getElementById('item-modal').classList.remove('is-active')"><svg width="20"
+                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group"><label class="form-label form-label-required">รหัสสินค้า</label><input
+                        type="text" class="form-input" placeholder="เช่น PART-006"></div>
+                <div class="form-group"><label class="form-label form-label-required">ชื่อสินค้า</label><input
+                        type="text" class="form-input" placeholder="ระบุชื่อสินค้า"></div>
+                <div class="form-group"><label class="form-label">ประเภท</label><select class="form-input form-select">
+                        <option>อะไหล่เครื่องยนต์</option>
+                        <option>ระบบเบรค</option>
+                        <option>ระบบจุดระเบิด</option>
+                        <option>น้ำมันหล่อลื่น</option>
+                    </select></div>
+                <div class="form-group"><label class="form-label">หน่วย</label><select class="form-input form-select">
+                        <option>ชิ้น</option>
+                        <option>ชุด</option>
+                        <option>เส้น</option>
+                        <option>ลิตร</option>
+                        <option>แพ็ค</option>
+                    </select></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary"
+                    onclick="document.getElementById('item-modal').classList.remove('is-active')">ยกเลิก</button>
+                <button class="btn btn-primary">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-backdrop" id="delete-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">ยืนยันการลบข้อมูล</h3><button class="modal-close"
+                    onclick="document.getElementById('delete-modal').classList.remove('is-active')"><svg width="20"
+                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-error"><svg class="alert-icon" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    <div class="alert-content">
+                        <div class="alert-message">การลบข้อมูลนี้จะไม่สามารถย้อนกลับได้
+                            และอาจส่งผลกระทบต่องานที่ใช้ข้อมูลนี้</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary"
+                    onclick="document.getElementById('delete-modal').classList.remove('is-active')">ยกเลิก</button>
+                <button class="btn btn-danger">ลบข้อมูล</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('add-item-btn').addEventListener('click', () => document.getElementById('item-modal').classList.add('is-active'));
+        document.querySelectorAll('.text-error').forEach(btn => btn.addEventListener('click', () => document.getElementById('delete-modal').classList.add('is-active')));
+        document.querySelectorAll('.data-tab').forEach(tab => tab.addEventListener('click', function () {
+            document.querySelectorAll('.data-tab').forEach(t => t.classList.remove('is-active'));
+            this.classList.add('is-active');
+        }));
+    </script>
+</body>
+
+</html>

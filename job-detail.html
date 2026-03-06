@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-2026-0128 | ศูนย์กลางจัดการราคาชิ้นส่วนอะไหล่</title>
+    <link rel="stylesheet" href="css/design-tokens.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <style>
+        .job-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-6);
+        }
+
+        .job-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .job-number {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .job-meta {
+            display: flex;
+            gap: var(--space-6);
+            margin-top: var(--space-2);
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+        }
+
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.is-active {
+            display: block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+        }
+
+        .info-item {
+            padding: var(--space-3);
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+        }
+
+        .info-item-label {
+            font-size: var(--font-size-xs);
+            color: var(--gray-500);
+            margin-bottom: var(--space-1);
+        }
+
+        .info-item-value {
+            font-weight: var(--font-weight-medium);
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-3);
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--success-50);
+            color: var(--success);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-name {
+            font-weight: var(--font-weight-medium);
+        }
+
+        .file-meta {
+            font-size: var(--font-size-xs);
+            color: var(--gray-500);
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+
+        .summary-card {
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .summary-card-value {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .summary-card-label {
+            font-size: var(--font-size-sm);
+            margin-top: var(--space-1);
+        }
+
+        .log-viewer {
+            background: var(--gray-900);
+            color: var(--gray-100);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            font-family: monospace;
+            font-size: var(--font-size-sm);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .log-line {
+            margin-bottom: var(--space-1);
+        }
+
+        .log-time {
+            color: var(--gray-500);
+        }
+
+        .log-info {
+            color: var(--primary-light);
+        }
+
+        .log-success {
+            color: var(--success-light);
+        }
+
+        .log-error {
+            color: var(--error-light);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar (abbreviated) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg></div>
+                    <div class="sidebar-logo-text">Parts Pricing<span>ศูนย์กลางจัดการราคา</span></div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">หลัก</div>
+                    <a href="dashboard.html" class="nav-item"><svg class="nav-item-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                        </svg><span class="nav-item-text">แดชบอร์ด</span></a>
+                    <a href="jobs.html" class="nav-item is-active"><svg class="nav-item-icon" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg><span class="nav-item-text">รายการงาน</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">AD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">Admin User</div>
+                        <div class="sidebar-user-role">ผู้ดูแลระบบ</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <nav class="breadcrumb">
+                        <div class="breadcrumb-item"><a href="dashboard.html">หน้าแรก</a></div>
+                        <span class="breadcrumb-separator">/</span>
+                        <div class="breadcrumb-item"><a href="jobs.html">รายการงาน</a></div>
+                        <span class="breadcrumb-separator">/</span>
+                        <div class="breadcrumb-item is-current">JOB-2026-0128</div>
+                    </nav>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Job Header -->
+                <div class="job-header">
+                    <div class="job-info">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="job-number">JOB-2026-0128</span>
+                                <span class="badge badge-processing">⟳ กำลังประมวลผล</span>
+                            </div>
+                            <div class="job-meta">
+                                <div class="job-meta-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    </svg> ปรับปรุงราคา</div>
+                                <div class="job-meta-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg> สมชาย ใจดี</div>
+                                <div class="job-meta-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <polyline points="12 6 12 12 16 14" />
+                                    </svg> 20 ม.ค. 2026, 08:30</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-danger" id="cancel-btn"><svg width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="15" y1="9" x2="9" y2="15" />
+                                <line x1="9" y1="9" x2="15" y2="15" />
+                            </svg> ยกเลิกงาน</button>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="card">
+                    <div class="tabs" id="job-tabs">
+                        <button class="tab is-active" data-tab="overview">ภาพรวม</button>
+                        <button class="tab" data-tab="upload">อัปโหลด</button>
+                        <button class="tab" data-tab="validation">ตรวจสอบข้อมูล</button>
+                        <button class="tab" data-tab="processing">ประมวลผล</button>
+                        <button class="tab" data-tab="reports">รายงาน</button>
+                        <button class="tab" data-tab="audit">ประวัติกิจกรรม</button>
+                    </div>
+
+                    <!-- Tab Panels -->
+                    <!-- Overview Tab -->
+                    <div class="tab-panel is-active" id="panel-overview">
+                        <div class="tab-content">
+                            <h3 class="font-semibold mb-4">ข้อมูลงาน</h3>
+                            <div class="info-grid mb-6">
+                                <div class="info-item">
+                                    <div class="info-item-label">เลขที่งาน</div>
+                                    <div class="info-item-value">JOB-2026-0128</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-item-label">ประเภท</div>
+                                    <div class="info-item-value">ปรับปรุงราคา</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-item-label">สร้างโดย</div>
+                                    <div class="info-item-value">สมชาย ใจดี</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-item-label">วันที่สร้าง</div>
+                                    <div class="info-item-value">20 ม.ค. 2026, 08:30</div>
+                                </div>
+                                <div class="info-item" style="grid-column: span 2;">
+                                    <div class="info-item-label">คำอธิบาย</div>
+                                    <div class="info-item-value">ปรับปรุงราคาชิ้นส่วนอะไหล่ประจำเดือนมกราคม 2026</div>
+                                </div>
+                            </div>
+
+                            <h3 class="font-semibold mb-4">สถานะดำเนินการ</h3>
+                            <div class="stepper mb-6">
+                                <div class="stepper-item is-completed">
+                                    <div class="stepper-icon">✓</div>
+                                    <div class="stepper-label">สร้างงาน</div>
+                                </div>
+                                <div class="stepper-connector is-completed"></div>
+                                <div class="stepper-item is-completed">
+                                    <div class="stepper-icon">✓</div>
+                                    <div class="stepper-label">อัปโหลด</div>
+                                </div>
+                                <div class="stepper-connector is-completed"></div>
+                                <div class="stepper-item is-completed">
+                                    <div class="stepper-icon">✓</div>
+                                    <div class="stepper-label">ตรวจสอบ</div>
+                                </div>
+                                <div class="stepper-connector is-completed"></div>
+                                <div class="stepper-item is-active">
+                                    <div class="stepper-icon">⟳</div>
+                                    <div class="stepper-label">ประมวลผล</div>
+                                </div>
+                                <div class="stepper-connector"></div>
+                                <div class="stepper-item">
+                                    <div class="stepper-icon">5</div>
+                                    <div class="stepper-label">เสร็จสิ้น</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload Tab -->
+                    <div class="tab-panel" id="panel-upload">
+                        <div class="tab-content">
+                            <h3 class="font-semibold mb-4">อัปโหลดไฟล์</h3>
+                            <div class="dropzone mb-6">
+                                <svg class="dropzone-icon" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="17 8 12 3 7 8" />
+                                    <line x1="12" y1="3" x2="12" y2="15" />
+                                </svg>
+                                <div class="dropzone-title">ลากไฟล์มาวางที่นี่ หรือ คลิกเพื่อเลือกไฟล์</div>
+                                <div class="dropzone-hint">รองรับไฟล์ .xlsx, .xls ขนาดไม่เกิน 50MB</div>
+                            </div>
+
+                            <h4 class="font-medium mb-3">ไฟล์ที่อัปโหลดแล้ว</h4>
+                            <div class="file-item">
+                                <div class="file-info">
+                                    <div class="file-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                            <polyline points="14 2 14 8 20 8" />
+                                        </svg></div>
+                                    <div>
+                                        <div class="file-name">price_update_jan_2026.xlsx</div>
+                                        <div class="file-meta">2.4 MB • อัปโหลดเมื่อ 20 ม.ค. 2026, 08:32</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-ghost btn-sm">ดาวน์โหลด</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Validation Tab -->
+                    <div class="tab-panel" id="panel-validation">
+                        <div class="tab-content">
+                            <div class="summary-cards">
+                                <div class="summary-card" style="background: var(--gray-100);">
+                                    <div class="summary-card-value">1,250</div>
+                                    <div class="summary-card-label">รายการทั้งหมด</div>
+                                </div>
+                                <div class="summary-card"
+                                    style="background: var(--error-50); color: var(--error-dark);">
+                                    <div class="summary-card-value">3</div>
+                                    <div class="summary-card-label">Error</div>
+                                </div>
+                                <div class="summary-card"
+                                    style="background: var(--warning-50); color: var(--warning-dark);">
+                                    <div class="summary-card-value">12</div>
+                                    <div class="summary-card-label">Warning</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex gap-2">
+                                    <button class="btn btn-sm btn-secondary is-active">ทั้งหมด</button>
+                                    <button class="btn btn-sm btn-ghost">Error เท่านั้น</button>
+                                    <button class="btn btn-sm btn-ghost">Warning เท่านั้น</button>
+                                </div>
+                                <button class="btn btn-primary btn-sm"><svg width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="7 10 12 15 17 10" />
+                                        <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg> ดาวน์โหลดรายการข้อผิดพลาด</button>
+                            </div>
+
+                            <div class="table-container">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>แถว</th>
+                                            <th>คอลัมน์</th>
+                                            <th>ระดับ</th>
+                                            <th>ข้อความ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>15</td>
+                                            <td>E (ราคา)</td>
+                                            <td><span class="badge badge-error">ERROR</span></td>
+                                            <td>ราคาต้องเป็นตัวเลขที่มากกว่า 0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>28</td>
+                                            <td>C (รหัสสินค้า)</td>
+                                            <td><span class="badge badge-error">ERROR</span></td>
+                                            <td>ไม่พบรหัสสินค้า "ABC-999" ในระบบ</td>
+                                        </tr>
+                                        <tr>
+                                            <td>42</td>
+                                            <td>F (หน่วย)</td>
+                                            <td><span class="badge badge-error">ERROR</span></td>
+                                            <td>หน่วยนับไม่ถูกต้อง กรุณาใช้ ชิ้น, แพ็ค, หรือ กล่อง</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>E (ราคา)</td>
+                                            <td><span class="badge badge-warning">WARNING</span></td>
+                                            <td>ราคาเปลี่ยนแปลงมากกว่า 20% จากราคาเดิม</td>
+                                        </tr>
+                                        <tr>
+                                            <td>55</td>
+                                            <td>E (ราคา)</td>
+                                            <td><span class="badge badge-warning">WARNING</span></td>
+                                            <td>ราคาเปลี่ยนแปลงมากกว่า 20% จากราคาเดิม</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Processing Tab -->
+                    <div class="tab-panel" id="panel-processing">
+                        <div class="tab-content">
+                            <div class="alert alert-warning mb-6">
+                                <svg class="alert-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                                <div class="alert-content">
+                                    <div class="alert-title">กำลังประมวลผล</div>
+                                    <div class="alert-message">ระบบกำลังประมวลผลข้อมูล กรุณารอสักครู่...</div>
+                                </div>
+                            </div>
+
+                            <h4 class="font-medium mb-4">ความคืบหน้า</h4>
+                            <div class="stepper mb-6">
+                                <div class="stepper-item is-completed">
+                                    <div class="stepper-icon">✓</div>
+                                    <div class="stepper-label">ตรวจสอบข้อมูล</div>
+                                </div>
+                                <div class="stepper-connector is-completed"></div>
+                                <div class="stepper-item is-active">
+                                    <div class="stepper-icon">⟳</div>
+                                    <div class="stepper-label">คำนวณราคา</div>
+                                </div>
+                                <div class="stepper-connector"></div>
+                                <div class="stepper-item">
+                                    <div class="stepper-icon">3</div>
+                                    <div class="stepper-label">สร้างรายงาน</div>
+                                </div>
+                            </div>
+
+                            <div class="progress mb-2" style="height: 12px;">
+                                <div class="progress-bar" style="width: 65%;"></div>
+                            </div>
+                            <div class="text-sm text-muted mb-6">ประมวลผลแล้ว 812 / 1,250 รายการ (65%)</div>
+
+                            <h4 class="font-medium mb-3">Log การทำงาน</h4>
+                            <div class="log-viewer">
+                                <div class="log-line"><span class="log-time">[08:35:12]</span> <span
+                                        class="log-info">เริ่มกระบวนการประมวลผล</span></div>
+                                <div class="log-line"><span class="log-time">[08:35:12]</span> <span
+                                        class="log-success">ตรวจสอบข้อมูลสำเร็จ</span></div>
+                                <div class="log-line"><span class="log-time">[08:35:15]</span> <span
+                                        class="log-info">กำลังคำนวณราคา...</span></div>
+                                <div class="log-line"><span class="log-time">[08:36:20]</span> <span
+                                        class="log-info">ประมวลผล 500/1250 รายการ</span></div>
+                                <div class="log-line"><span class="log-time">[08:37:45]</span> <span
+                                        class="log-info">ประมวลผล 812/1250 รายการ</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports Tab -->
+                    <div class="tab-panel" id="panel-reports">
+                        <div class="tab-content">
+                            <div class="alert alert-info mb-6">
+                                <svg class="alert-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" y1="16" x2="12" y2="12" />
+                                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                                </svg>
+                                <div class="alert-content">
+                                    <div class="alert-message">รายงานจะพร้อมดาวน์โหลดเมื่อการประมวลผลเสร็จสิ้น</div>
+                                </div>
+                            </div>
+
+                            <h4 class="font-medium mb-3">ไฟล์รายงาน</h4>
+                            <div class="file-item" style="opacity: 0.5;">
+                                <div class="file-info">
+                                    <div class="file-icon" style="background: var(--gray-100); color: var(--gray-400);">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        </svg></div>
+                                    <div>
+                                        <div class="file-name">report_JOB-2026-0128.xlsx</div>
+                                        <div class="file-meta">รอการสร้าง...</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" disabled><svg width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="7 10 12 15 17 10" />
+                                        <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg> ดาวน์โหลดรายงาน</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audit Tab -->
+                    <div class="tab-panel" id="panel-audit">
+                        <div class="tab-content">
+                            <h4 class="font-medium mb-4">ประวัติกิจกรรม</h4>
+                            <div class="timeline">
+                                <div class="timeline-item is-active">
+                                    <div class="timeline-icon"><svg width="16" height="16" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <polyline points="12 6 12 12 16 14" />
+                                        </svg></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">กำลังประมวลผล</div>
+                                        <div class="timeline-time">20 ม.ค. 2026, 08:35 • ระบบ</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item is-completed">
+                                    <div class="timeline-icon"><svg width="16" height="16" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">ส่งเข้าคิวประมวลผล</div>
+                                        <div class="timeline-time">20 ม.ค. 2026, 08:34 • สมชาย ใจดี</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item is-completed">
+                                    <div class="timeline-icon"><svg width="16" height="16" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">ตรวจสอบข้อมูลสำเร็จ (3 Errors, 12 Warnings)</div>
+                                        <div class="timeline-time">20 ม.ค. 2026, 08:33 • ระบบ</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item is-completed">
+                                    <div class="timeline-icon"><svg width="16" height="16" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">อัปโหลดไฟล์ price_update_jan_2026.xlsx</div>
+                                        <div class="timeline-time">20 ม.ค. 2026, 08:32 • สมชาย ใจดี</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item is-completed">
+                                    <div class="timeline-icon"><svg width="16" height="16" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">สร้างงาน</div>
+                                        <div class="timeline-time">20 ม.ค. 2026, 08:30 • สมชาย ใจดี</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cancel Modal -->
+    <div class="modal-backdrop" id="cancel-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">ยืนยันการยกเลิกงาน</h3>
+                <button class="modal-close" id="modal-close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning mb-4"><svg class="alert-icon" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    <div class="alert-content">
+                        <div class="alert-message">การยกเลิกงานจะไม่สามารถย้อนกลับได้</div>
+                    </div>
+                </div>
+                <div class="form-group"><label class="form-label">เหตุผลการยกเลิก (ไม่บังคับ)</label><textarea
+                        class="form-input form-textarea" rows="3" placeholder="ระบุเหตุผล..."></textarea></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">ปิด</button>
+                <button class="btn btn-danger">ยืนยันยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('is-active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('is-active'));
+                tab.classList.add('is-active');
+                document.getElementById('panel-' + tab.dataset.tab).classList.add('is-active');
+            });
+        });
+
+        // Modal
+        const cancelModal = document.getElementById('cancel-modal');
+        document.getElementById('cancel-btn').addEventListener('click', () => cancelModal.classList.add('is-active'));
+        document.getElementById('modal-close').addEventListener('click', () => cancelModal.classList.remove('is-active'));
+        document.getElementById('modal-cancel').addEventListener('click', () => cancelModal.classList.remove('is-active'));
+        cancelModal.addEventListener('click', (e) => { if (e.target === cancelModal) cancelModal.classList.remove('is-active'); });
+    </script>
+</body>
+
+</html>

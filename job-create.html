@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สร้างงานประมวลผล | ศูนย์กลางจัดการราคาชิ้นส่วนอะไหล่</title>
+    <link rel="stylesheet" href="css/design-tokens.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <div class="sidebar-logo-text">Parts Pricing<span>ศูนย์กลางจัดการราคา</span></div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">หลัก</div>
+                    <a href="dashboard.html" class="nav-item">
+                        <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                        </svg>
+                        <span class="nav-item-text">แดชบอร์ด</span>
+                    </a>
+                    <a href="jobs.html" class="nav-item is-active">
+                        <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                        <span class="nav-item-text">รายการงาน</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">AD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">Admin User</div>
+                        <div class="sidebar-user-role">ผู้ดูแลระบบ</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <nav class="breadcrumb">
+                        <div class="breadcrumb-item"><a href="dashboard.html">หน้าแรก</a></div>
+                        <span class="breadcrumb-separator">/</span>
+                        <div class="breadcrumb-item"><a href="jobs.html">รายการงาน</a></div>
+                        <span class="breadcrumb-separator">/</span>
+                        <div class="breadcrumb-item is-current">สร้างงานใหม่</div>
+                    </nav>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">สร้างงานประมวลผล</h1>
+                    <p class="page-description text-muted">กรอกข้อมูลเพื่อสร้างงานประมวลผลใหม่</p>
+                </div>
+
+                <div class="card" style="max-width: 640px;">
+                    <div class="card-body">
+                        <form id="create-job-form">
+                            <div class="form-group">
+                                <label class="form-label form-label-required" for="job-type">ประเภทงาน</label>
+                                <select id="job-type" class="form-input form-select" required>
+                                    <option value="">-- เลือกประเภทงาน --</option>
+                                    <option value="price-update">ปรับปรุงราคา</option>
+                                    <option value="price-import">นำเข้าราคาใหม่</option>
+                                    <option value="price-check">ตรวจสอบราคา</option>
+                                </select>
+                                <div class="form-hint">เลือกประเภทงานที่ต้องการดำเนินการ</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="description">คำอธิบาย</label>
+                                <textarea id="description" class="form-input form-textarea"
+                                    placeholder="ระบุรายละเอียดเพิ่มเติม (ถ้ามี)..." rows="4"></textarea>
+                                <div class="form-hint">ไม่บังคับ - ระบุรายละเอียดเพื่อช่วยจดจำวัตถุประสงค์ของงาน</div>
+                            </div>
+
+                            <div class="alert alert-info mb-4">
+                                <svg class="alert-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" y1="16" x2="12" y2="12" />
+                                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                                </svg>
+                                <div class="alert-content">
+                                    <div class="alert-message">หลังจากสร้างงานแล้ว คุณจะสามารถอัปโหลดไฟล์ Excel
+                                        เพื่อเริ่มกระบวนการประมวลผล</div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn btn-primary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19" />
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                    </svg>
+                                    สร้างงาน
+                                </button>
+                                <a href="jobs.html" class="btn btn-secondary">ยกเลิก</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('create-job-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            // Simulate job creation and redirect to job detail with upload tab
+            window.location.href = 'job-detail.html?tab=upload';
+        });
+    </script>
+</body>
+
+</html>

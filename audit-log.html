@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติการทำงาน | ศูนย์กลางจัดการราคาชิ้นส่วนอะไหล่</title>
+    <link rel="stylesheet" href="css/design-tokens.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg></div>
+                    <div class="sidebar-logo-text">Parts Pricing<span>ศูนย์กลางจัดการราคา</span></div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">หลัก</div>
+                    <a href="dashboard.html" class="nav-item"><svg class="nav-item-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                        </svg><span class="nav-item-text">แดชบอร์ด</span></a>
+                    <a href="jobs.html" class="nav-item"><svg class="nav-item-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg><span class="nav-item-text">รายการงาน</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">ผู้ดูแลระบบ</div>
+                    <a href="master-data.html" class="nav-item"><svg class="nav-item-icon" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9" />
+                        </svg><span class="nav-item-text">ข้อมูลอ้างอิง</span></a>
+                    <a href="users.html" class="nav-item"><svg class="nav-item-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg><span class="nav-item-text">ผู้ใช้งาน</span></a>
+                    <a href="audit-log.html" class="nav-item is-active"><svg class="nav-item-icon" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg><span class="nav-item-text">ประวัติการทำงาน</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">AD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">Admin User</div>
+                        <div class="sidebar-user-role">ผู้ดูแลระบบ</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <nav class="breadcrumb">
+                        <div class="breadcrumb-item"><a href="dashboard.html">หน้าแรก</a></div>
+                        <span class="breadcrumb-separator">/</span>
+                        <div class="breadcrumb-item is-current">ประวัติการทำงาน</div>
+                    </nav>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="form-input" placeholder="ค้นหา...">
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <div class="page-header-row">
+                        <div>
+                            <h1 class="page-title">ประวัติการทำงาน</h1>
+                            <p class="page-description text-muted">ติดตามกิจกรรมทั้งหมดในระบบ</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary"><svg width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="7 10 12 15 17 10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg> ส่งออก CSV</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label class="filter-label">ช่วงเวลา:</label>
+                        <input type="date" class="form-input filter-select" style="width: auto;" value="2026-01-13">
+                        <span class="text-muted">ถึง</span>
+                        <input type="date" class="form-input filter-select" style="width: auto;" value="2026-01-20">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">ผู้ดำเนินการ:</label>
+                        <select class="form-input form-select filter-select">
+                            <option value="">ทั้งหมด</option>
+                            <option value="admin">Admin User</option>
+                            <option value="somchai">สมชาย ใจดี</option>
+                            <option value="somying">สมหญิง รักดี</option>
+                            <option value="system">ระบบ</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">ประเภทกิจกรรม:</label>
+                        <select class="form-input form-select filter-select">
+                            <option value="">ทั้งหมด</option>
+                            <option value="login">Login</option>
+                            <option value="create">Create</option>
+                            <option value="update">Update</option>
+                            <option value="delete">Delete</option>
+                            <option value="cancel">Cancel</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">ประเภทข้อมูล:</label>
+                        <select class="form-input form-select filter-select">
+                            <option value="">ทั้งหมด</option>
+                            <option value="job">Job</option>
+                            <option value="user">User</option>
+                            <option value="master-data">Master Data</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary btn-sm">ล้างตัวกรอง</button>
+                </div>
+
+                <!-- Audit Log Table -->
+                <div class="card">
+                    <div class="table-container" style="border: none;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>เวลา</th>
+                                    <th>ผู้ดำเนินการ</th>
+                                    <th>กิจกรรม</th>
+                                    <th>ประเภทข้อมูล</th>
+                                    <th>รหัส</th>
+                                    <th>รายละเอียด</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="text-sm">20 ม.ค. 2026, 08:35</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">SY</div>
+                                            <span>ระบบ</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-processing">Processing</span></td>
+                                    <td>Job</td>
+                                    <td><a href="job-detail.html" class="text-primary">JOB-2026-0128</a></td>
+                                    <td class="text-muted text-sm">เริ่มกระบวนการประมวลผล</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-sm">20 ม.ค. 2026, 08:34</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">สช</div><span>สมชาย
+                                                ใจดี</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-queued">Queue</span></td>
+                                    <td>Job</td>
+                                    <td><a href="job-detail.html" class="text-primary">JOB-2026-0128</a></td>
+                                    <td class="text-muted text-sm">ส่งเข้าคิวประมวลผล</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-sm">20 ม.ค. 2026, 08:33</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">SY</div>
+                                            <span>ระบบ</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-validated">Validate</span></td>
+                                    <td>Job</td>
+                                    <td><a href="job-detail.html" class="text-primary">JOB-2026-0128</a></td>
+                                    <td class="text-muted text-sm">ตรวจสอบข้อมูลสำเร็จ (3 Errors, 12 Warnings)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-sm">20 ม.ค. 2026, 08:32</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">สช</div><span>สมชาย
+                                                ใจดี</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-uploaded">Upload</span></td>
+                                    <td>Job</td>
+                                    <td><a href="job-detail.html" class="text-primary">JOB-2026-0128</a></td>
+                                    <td class="text-muted text-sm">อัปโหลดไฟล์ price_update_jan_2026.xlsx</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-sm">20 ม.ค. 2026, 08:30</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">สช</div><span>สมชาย
+                                                ใจดี</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-draft">Create</span></td>
+                                    <td>Job</td>
+                                    <td><a href="job-detail.html" class="text-primary">JOB-2026-0128</a></td>
+                                    <td class="text-muted text-sm">สร้างงานใหม่ประเภท "ปรับปรุงราคา"</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-sm">20 ม.ค. 2026, 08:15</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">สช</div><span>สมชาย
+                                                ใจดี</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge"
+                                            style="background: var(--primary-100); color: var(--primary);">Login</span>
+                                    </td>
+                                    <td>User</td>
+                                    <td>-</td>
+                                    <td class="text-muted text-sm">เข้าสู่ระบบ IP: 192.168.1.100</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-sm">19 ม.ค. 2026, 15:10</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">SY</div>
+                                            <span>ระบบ</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-done">Complete</span></td>
+                                    <td>Job</td>
+                                    <td><a href="job-detail.html" class="text-primary">JOB-2026-0127</a></td>
+                                    <td class="text-muted text-sm">ประมวลผลเสร็จสิ้น สร้างรายงานสำเร็จ</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-sm">19 ม.ค. 2026, 12:00</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">SY</div>
+                                            <span>ระบบ</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-failed">Failed</span></td>
+                                    <td>Job</td>
+                                    <td><a href="job-detail.html" class="text-primary">JOB-2026-0126</a></td>
+                                    <td class="text-muted text-sm">ประมวลผลล้มเหลว: ข้อมูลไม่ครบถ้วน</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-sm">18 ม.ค. 2026, 10:00</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">AD</div><span>Admin
+                                                User</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge"
+                                            style="background: var(--success-50); color: var(--success-dark);">Update</span>
+                                    </td>
+                                    <td>Master Data</td>
+                                    <td>PART-001</td>
+                                    <td class="text-muted text-sm">แก้ไขข้อมูลสินค้า "กรองน้ำมันเครื่อง Toyota"</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-sm">17 ม.ค. 2026, 14:30</span></td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm"
+                                                style="width: 24px; height: 24px; font-size: 10px;">AD</div><span>Admin
+                                                User</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge"
+                                            style="background: var(--warning-50); color: var(--warning-dark);">Role
+                                            Change</span></td>
+                                    <td>User</td>
+                                    <td>somchai@company.com</td>
+                                    <td class="text-muted text-sm">เปลี่ยนบทบาท สมชาย ใจดี → User</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <div class="pagination-info">แสดง 1-10 จาก 1,245 รายการ</div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" disabled>←</button>
+                            <button class="pagination-btn is-active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <button class="pagination-btn">...</button>
+                            <button class="pagination-btn">125</button>
+                            <button class="pagination-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
